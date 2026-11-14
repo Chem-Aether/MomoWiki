@@ -26,6 +26,9 @@ const renderOptions = {
   showHeader: true,
   showComposer: true,
   showTempo: true,
+  // If lyrics or dense notation make one system wider, use that width for
+  // every system so their left and right staff lines stay aligned.
+  expandToWidest: true,
   add_classes: true
 }
 
