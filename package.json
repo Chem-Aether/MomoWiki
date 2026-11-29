@@ -11,6 +11,9 @@
     "docs:preview": "vitepress preview"
   },
   "dependencies": {
-    "abcjs": "^6.6.3"
+    "abcjs": "^6.6.3",
+    "function-plot": "^1.26.0",
+    "jsxgraph": "^1.14.3",
+    "three": "^0.187.0"
   }
 }

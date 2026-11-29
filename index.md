@@ -21,15 +21,18 @@ features:
   - title: 计算化学与分子模拟
     details: 利用数学方法研究化学生物学模型
     link: /计算化学与分子模拟/
-  - title: 药物设计概论
-    details: 生信、CADD、AIDD各领域介绍
-    link: /药物设计概论/  
   - title: 计算机体系基础
     details: 体系化了解计算机的工作原理
     link: /计算机体系基础/
   - title: 人工智能入门
     details: AI人工智能相关基础
     link: /人工智能/
+  - title: 电子信息
+    details: 电路设计及嵌入式设计
+    link: /电子信息/  
+  - title: 天文物理
+    details: 物理+天文
+    link: /天文物理/  
   - title: 科普知识
     details: 各种有用的知识
     link: /科普知识/
