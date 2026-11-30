@@ -27,6 +27,9 @@ features:
   - title: 人工智能入门
     details: AI人工智能相关基础
     link: /人工智能/
+  - title: 数理知识
+    details: 数学知识基础
+    link: /数理知识/  
   - title: 电子信息
     details: 电路设计及嵌入式设计
     link: /电子信息/  
