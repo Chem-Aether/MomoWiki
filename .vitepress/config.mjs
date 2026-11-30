@@ -28,6 +28,7 @@ export default withMermaid(defineConfig({
       '/人工智能/': buildDirectoryTree('./人工智能'),
       '/系统配置/': buildDirectoryTree('./系统配置'),
       '/计算机体系基础/': buildDirectoryTree('./计算机体系基础'),
+      '/数理知识/': buildDirectoryTree('./数理知识'),
       '/天文物理/': buildDirectoryTree('./天文物理'),
       '/电子信息/': buildDirectoryTree('./电子信息'),
       '/科普知识/': buildDirectoryTree('./科普知识'),
