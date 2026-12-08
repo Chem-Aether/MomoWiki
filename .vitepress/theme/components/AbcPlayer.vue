@@ -53,7 +53,8 @@ const renderScore = () => {
     volume: 85
   })
   
-  synthCtrl.setTune(currentTune, false)
+  const localSoundFont = `${import.meta.env.BASE_URL}soundfonts/FluidR3_GM/`
+  synthCtrl.setTune(currentTune, false, { soundFontUrl: localSoundFont })
 }
 
 const stop = () => {

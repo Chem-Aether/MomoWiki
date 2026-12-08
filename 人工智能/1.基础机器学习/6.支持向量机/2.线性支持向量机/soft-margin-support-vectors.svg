@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="title desc">
+<title id="title">软间隔支持向量示意图</title><desc id="desc">实线为分离超平面，虚线为间隔边界，显示两类样本及边界内外的支持向量</desc>
+<rect width="720" height="440" fill="white"/><g stroke="#333" stroke-width="2" fill="none"><path d="M80 370H670M100 390V45"/><path d="M115 130L615 355" stroke="#888" stroke-dasharray="9 7"/><path d="M115 230L615 455" stroke="#888" stroke-dasharray="9 7"/><path d="M115 180L615 405" stroke="#222" stroke-width="3"/></g>
+<g fill="#2563eb" stroke="#fff" stroke-width="2"><circle cx="370" cy="92" r="8"/><circle cx="430" cy="125" r="8"/><circle cx="510" cy="160" r="9"/><circle cx="400" cy="240" r="9"/><circle cx="465" cy="270" r="9"/></g>
+<g stroke="#dc2626" stroke-width="4"><path d="M190 285l14 14m0-14l-14 14M270 320l14 14m0-14l-14 14M350 355l14 14m0-14l-14 14M470 390l14 14m0-14l-14 14"/></g>
+<g font-family="sans-serif" font-size="17" fill="#222"><text x="605" y="186">w·x+b=0</text><text x="618" y="145">+1 间隔边界</text><text x="618" y="415">−1 间隔边界</text><text x="385" y="222">ξ/‖w‖</text><text x="658" y="375">x₁</text><text x="82" y="48">x₂</text><text x="520" y="95">正类</text><text x="208" y="345">负类</text><text x="385" y="275">间隔内支持向量</text><text x="500" y="180">误分类支持向量</text></g>
+<path d="M385 232L427 251" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#111"/></marker></defs>
+</svg>

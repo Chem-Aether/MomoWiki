@@ -14,6 +14,7 @@
     "abcjs": "^6.6.3",
     "function-plot": "^1.26.0",
     "jsxgraph": "^1.14.3",
+    "plotly.js-dist": "^4.3.1",
     "three": "^0.187.0"
   }
 }
