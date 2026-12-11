@@ -7,6 +7,7 @@ import { abcjsPlugin } from './scripts/markdown-abcjs.js'
 
 export default withMermaid(defineConfig({
   base: '/MomoWiki/',
+  metaChunk: true,
 
   vite: {
     resolve: {
