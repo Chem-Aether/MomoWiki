@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import { buildDirectoryTree } from './scripts/meun.mjs'
+import { buildCourseSidebars } from './scripts/meun.mjs'
 import { abcjsPlugin } from './scripts/markdown-abcjs.js'
 
 // npm run docs:dev
@@ -25,14 +25,14 @@ export default withMermaid(defineConfig({
     ],
 
     sidebar: {
-      '/计算化学与分子模拟/': buildDirectoryTree('./计算化学与分子模拟'),
-      '/人工智能/': buildDirectoryTree('./人工智能'),
-      '/系统配置/': buildDirectoryTree('./系统配置'),
-      '/计算机体系基础/': buildDirectoryTree('./计算机体系基础'),
-      '/数理知识/': buildDirectoryTree('./数理知识'),
-      '/天文物理/': buildDirectoryTree('./天文物理'),
-      '/电子信息/': buildDirectoryTree('./电子信息'),
-      '/科普知识/': buildDirectoryTree('./科普知识'),
+      ...buildCourseSidebars('./计算化学与分子模拟'),
+      ...buildCourseSidebars('./人工智能'),
+      ...buildCourseSidebars('./系统配置'),
+      ...buildCourseSidebars('./计算机体系基础'),
+      ...buildCourseSidebars('./数理知识'),
+      ...buildCourseSidebars('./天文物理'),
+      ...buildCourseSidebars('./电子信息'),
+      ...buildCourseSidebars('./科普知识'),
     },
     
     socialLinks: [

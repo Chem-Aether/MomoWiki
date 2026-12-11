@@ -1,6 +1,39 @@
 import fs from 'fs';
 import path from 'path'
 
+function firstPageLink(item) {
+  if (item.link) return item.link;
+  for (const child of item.items || []) {
+    const link = firstPageLink(child);
+    if (link) return link;
+  }
+}
+
+export function buildCourseSidebars(dirPath) {
+  const category = buildDirectoryTree(dirPath);
+  const categoryPath = '/' + dirPath.replace(/\\/g, '/').replace(/^\.\//, '');
+  const courses = fs.readdirSync(dirPath, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name !== 'public');
+  const sidebars = {};
+
+  sidebars[categoryPath + '/'] = [{
+    text: category.text,
+    link: category.link,
+    items: category.items.map(item => ({ text: item.text, link: firstPageLink(item) }))
+  }];
+
+  for (const course of courses) {
+    const coursePath = path.join(dirPath, course.name);
+    const tree = buildDirectoryTree(coursePath);
+    sidebars[categoryPath + '/' + course.name + '/'] = [
+      { text: '返回' + category.text, link: category.link },
+      { ...tree, collapsed: false }
+    ];
+  }
+
+  return sidebars;
+}
+
 
 // 指定目录路径
 export function buildDirectoryTree(dirPath) {
