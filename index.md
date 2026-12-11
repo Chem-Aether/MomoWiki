@@ -4,7 +4,7 @@ layout: home
 
 hero:
   name: "Momo's Wiki"
-  text: "药学资料站"
+  text: "理工科资料站"
   tagline: 分享一些CADD、AIDD和生物医药小资料
   actions:
     - theme: brand

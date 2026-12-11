@@ -10,6 +10,8 @@ import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
   points: { type: Array, default: () => [] },
+  vectors: { type: Array, default: () => [] },
+  axisLabels: { type: Array, default: () => ['z₁', 'z₂', 'z₃'] },
   surfaces: { type: Array, default: () => [] },
   planes: { type: Array, default: () => [] },
   xDomain: { type: Array, default: () => [-2, 2] },
@@ -24,6 +26,13 @@ let resizeObserver
 
 function buildTraces() {
   const traces = []
+  for (const vector of props.vectors) {
+    const start = vector.origin || [0, 0, 0]
+    const end = start.map((value, index) => value + vector.direction[index])
+    const color = vector.color || '#2563eb'
+    traces.push({ type: 'scatter3d', mode: 'lines', x: [start[0], end[0]], y: [start[1], end[1]], z: [start[2], end[2]], line: { color, width: 6 }, name: vector.label, showlegend: Boolean(vector.label), hovertemplate: `${vector.label || ''}<br>(%{x:.2f}, %{y:.2f}, %{z:.2f})<extra></extra>` })
+    traces.push({ type: 'cone', x: [end[0]], y: [end[1]], z: [end[2]], u: [vector.direction[0]], v: [vector.direction[1]], w: [vector.direction[2]], anchor: 'tip', sizemode: 'absolute', sizeref: 0.35, colorscale: [[0, color], [1, color]], showscale: false, hoverinfo: 'skip' })
+  }
   const groups = new Map()
   for (const point of props.points) {
     const key = `${point.label || ''}|${point.color || '#2563eb'}`
@@ -32,7 +41,7 @@ function buildTraces() {
     group.x.push(point.x); group.y.push(point.y); group.z.push(point.z)
   }
   for (const group of groups.values()) {
-    traces.push({ type: 'scatter3d', mode: 'markers', x: group.x, y: group.y, z: group.z, name: group.name, showlegend: Boolean(group.name), marker: { size: group.size, color: group.color, opacity: 0.95, line: { color: '#fff', width: 0.5 } }, hovertemplate: 'z₁=%{x:.2f}<br>z₂=%{y:.2f}<br>z₃=%{z:.2f}<extra></extra>' })
+    traces.push({ type: 'scatter3d', mode: 'markers', x: group.x, y: group.y, z: group.z, name: group.name, showlegend: Boolean(group.name), marker: { size: group.size, color: group.color, opacity: 0.95, line: { color: '#fff', width: 0.5 } }, hovertemplate: `${props.axisLabels[0]}=%{x:.2f}<br>${props.axisLabels[1]}=%{y:.2f}<br>${props.axisLabels[2]}=%{z:.2f}<extra></extra>` })
   }
   for (const plane of props.planes) {
     const vertices = plane.vertices
@@ -64,9 +73,9 @@ async function render() {
     showlegend: true,
     legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: -0.05 },
     scene: {
-      xaxis: { title: 'z₁', range: props.xDomain, zeroline: true, gridcolor: '#e2e8f0' },
-      yaxis: { title: 'z₂', range: props.yDomain, zeroline: true, gridcolor: '#e2e8f0' },
-      zaxis: { title: 'z₃', range: props.zDomain, zeroline: true, gridcolor: '#e2e8f0' },
+      xaxis: { title: props.axisLabels[0], range: props.xDomain, zeroline: true, gridcolor: '#e2e8f0' },
+      yaxis: { title: props.axisLabels[1], range: props.yDomain, zeroline: true, gridcolor: '#e2e8f0' },
+      zaxis: { title: props.axisLabels[2], range: props.zDomain, zeroline: true, gridcolor: '#e2e8f0' },
       aspectmode: 'data', camera: { eye: { x: 1.55, y: 1.55, z: 1.2 } }, dragmode: 'orbit'
     }
   }
@@ -78,7 +87,7 @@ onMounted(() => {
   resizeObserver = new ResizeObserver(() => plotly?.Plots.resize(host.value))
   resizeObserver.observe(host.value)
 })
-watch(() => [props.points, props.surfaces, props.planes, props.xDomain, props.yDomain, props.zDomain], render)
+watch(() => [props.points, props.vectors, props.axisLabels, props.surfaces, props.planes, props.xDomain, props.yDomain, props.zDomain], render)
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   if (plotly && host.value) plotly.purge(host.value)
