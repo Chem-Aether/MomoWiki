@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "markdown-it-container": "^4.0.0",
     "markdown-it-mathjax3": "^4.3.2",
     "mermaid": "10.9.3",
     "vitepress": "^1.1.4",
@@ -7,7 +8,7 @@
   },
   "scripts": {
     "docs:dev": "vitepress dev --force --port 5175",
-    "docs:build": "vitepress build",
+    "docs:build": "node .vitepress/scripts/build.mjs",
     "docs:preview": "vitepress preview"
   },
   "dependencies": {

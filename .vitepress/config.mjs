@@ -1,13 +1,18 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
-import { buildCourseSidebars } from './scripts/meun.mjs'
+import { buildCourseSidebars, buildSectionSidebar } from './scripts/sidebar.mjs'
+import { setIndexNavigation } from './scripts/index-navigation.mjs'
 import { abcjsPlugin } from './scripts/markdown-abcjs.js'
+import { mathBlocksPlugin } from './scripts/markdown-math-blocks.mjs'
 
 // npm run docs:dev
 
 export default withMermaid(defineConfig({
   base: '/MomoWiki/',
   metaChunk: true,
+  transformPageData(pageData, { siteConfig }) {
+    setIndexNavigation(pageData, siteConfig.site.themeConfig.sidebar)
+  },
 
   vite: {
     resolve: {
@@ -27,10 +32,10 @@ export default withMermaid(defineConfig({
     sidebar: {
       ...buildCourseSidebars('./计算化学与分子模拟'),
       ...buildCourseSidebars('./人工智能'),
-      ...buildCourseSidebars('./系统配置'),
+      ...buildSectionSidebar('./系统配置'),
       ...buildCourseSidebars('./计算机体系基础'),
       ...buildCourseSidebars('./数理知识'),
-      ...buildCourseSidebars('./天文物理'),
+      ...buildSectionSidebar('./天文物理'),
       ...buildCourseSidebars('./电子信息'),
       ...buildCourseSidebars('./科普知识'),
     },
@@ -57,6 +62,7 @@ export default withMermaid(defineConfig({
   markdown: {
     config: (md) => {
       md.use(abcjsPlugin)
+      md.use(mathBlocksPlugin)
     },
     math: true
   },

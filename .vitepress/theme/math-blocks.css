@@ -1,0 +1,64 @@
+.vp-doc .math-block {
+  margin: 32px 0 24px;
+  padding: 20px 24px 16px;
+  min-width: 0;
+  border: 1px solid var(--math-block-border);
+  border-radius: 4px;
+  background: var(--math-block-bg);
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.vp-doc .math-block p { line-height: 1.85; }
+.vp-doc .math-block > .custom-block-title {
+  position: relative;
+  display: table;
+  max-width: 100%;
+  margin: -34px 0 12px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: var(--math-block-accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.vp-doc .math-block > :last-child { margin-bottom: 0; }
+.vp-doc .math-block a { color: var(--vp-c-brand-1); }
+
+.vp-doc .math-block.definition,
+.vp-doc .math-block.theorem {
+  position: relative;
+  padding-top: 28px;
+}
+
+.vp-doc .math-block.definition > .custom-block-title,
+.vp-doc .math-block.theorem > .custom-block-title {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+.vp-doc .math-block :is(mjx-container[display="true"], .katex-display) {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding: 4px 0;
+}
+
+.vp-doc .math-block mjx-container[display="true"] > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.vp-doc .math-block .katex-display > .katex > .katex-html {
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .vp-doc .math-block { padding-inline: 16px; }
+}
