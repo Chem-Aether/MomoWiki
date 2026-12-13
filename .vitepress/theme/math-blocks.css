@@ -29,13 +29,15 @@
 .vp-doc .math-block a { color: var(--vp-c-brand-1); }
 
 .vp-doc .math-block.definition,
-.vp-doc .math-block.theorem {
+.vp-doc .math-block.theorem,
+.vp-doc .math-block.corollary {
   position: relative;
   padding-top: 28px;
 }
 
 .vp-doc .math-block.definition > .custom-block-title,
-.vp-doc .math-block.theorem > .custom-block-title {
+.vp-doc .math-block.theorem > .custom-block-title,
+.vp-doc .math-block.corollary > .custom-block-title {
   position: absolute;
   top: -1px;
   left: -1px;

@@ -3,6 +3,7 @@ import container from 'markdown-it-container'
 const blocks = {
   definition: 'MathDefinition',
   theorem: 'MathTheorem',
+  corollary: 'MathCorollary',
   proof: 'MathProof'
 }
 
