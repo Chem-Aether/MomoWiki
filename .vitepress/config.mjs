@@ -4,17 +4,29 @@ import { buildCourseSidebars, buildSectionSidebar } from './scripts/sidebar.mjs'
 import { setIndexNavigation } from './scripts/index-navigation.mjs'
 import { abcjsPlugin } from './scripts/markdown-abcjs.js'
 import { mathBlocksPlugin } from './scripts/markdown-math-blocks.mjs'
+import { lowMemoryBuildPlugin } from './scripts/low-memory-build.mjs'
 
 // npm run docs:dev
 
 export default withMermaid(defineConfig({
   base: '/MomoWiki/',
   metaChunk: true,
+  // 页面预渲染和本地搜索索引串行处理，以时间换取更低的内存峰值。
+  buildConcurrency: 1,
   transformPageData(pageData, { siteConfig }) {
     setIndexNavigation(pageData, siteConfig.site.themeConfig.sidebar)
   },
 
   vite: {
+    plugins: [lowMemoryBuildPlugin()],
+    build: {
+      // 不再为每个产物额外压缩一次来计算日志中的 gzip 大小。
+      reportCompressedSize: false,
+      sourcemap: false,
+      rollupOptions: {
+        maxParallelFileOps: 2,
+      },
+    },
     resolve: {
       alias: {
         '@theme': __dirname + '/theme',
