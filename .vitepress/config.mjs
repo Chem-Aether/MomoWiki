@@ -4,7 +4,7 @@ import { buildCourseSidebars, buildSectionSidebar } from './scripts/sidebar.mjs'
 import { setIndexNavigation } from './scripts/index-navigation.mjs'
 import { abcjsPlugin } from './scripts/markdown-abcjs.js'
 import { mathBlocksPlugin } from './scripts/markdown-math-blocks.mjs'
-import { lowMemoryBuildPlugin } from './scripts/low-memory-build.mjs'
+import { staticMathPlugin } from './scripts/markdown-static-math.mjs'
 
 // npm run docs:dev
 
@@ -18,7 +18,6 @@ export default withMermaid(defineConfig({
   },
 
   vite: {
-    plugins: [lowMemoryBuildPlugin()],
     build: {
       // 不再为每个产物额外压缩一次来计算日志中的 gzip 大小。
       reportCompressedSize: false,
@@ -75,6 +74,7 @@ export default withMermaid(defineConfig({
     config: (md) => {
       md.use(abcjsPlugin)
       md.use(mathBlocksPlugin)
+      md.use(staticMathPlugin)
     },
     math: true
   },
