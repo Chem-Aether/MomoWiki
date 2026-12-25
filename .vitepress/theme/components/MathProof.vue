@@ -1,6 +1,6 @@
 <template>
   <div class="custom-block math-block proof">
-    <p class="custom-block-title">{{ title }}</p>
+    <strong class="proof-title">{{ title }}</strong>
     <slot />
     <span class="proof-end" aria-label="证毕">□</span>
   </div>
@@ -12,14 +12,14 @@ defineProps({ title: { type: String, default: '证明' } })
 
 <style scoped>
 .proof {
-  --math-block-bg: #f7f8fa;
+  --math-block-bg: transparent;
   --math-block-border: #bac1cc;
-  --math-block-accent: #526174;
+  line-height: 1.85;
 }
 .dark .proof {
-  --math-block-bg: #252930;
   --math-block-border: #505b6a;
-  --math-block-accent: #526174;
 }
+.proof-title { font-weight: 700; margin-inline-end: 0.5em; }
+.proof-title + :deep(p) { display: inline; margin: 0; }
 .proof-end { display: block; margin-top: 8px; text-align: right; }
 </style>
